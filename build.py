@@ -76,9 +76,19 @@ def convert():
 def prepare_pages():
     PAGES.mkdir(parents=True, exist_ok=True)
     excerpt = ROOT / "sources/bwv847-fugue.pdf"
-    with pymupdf.open(ROOT / "sources/imslp-02207-bga.pdf") as volume, pymupdf.open() as pdf:
-        pdf.insert_pdf(volume, from_page=2, to_page=3)
-        pdf.save(excerpt, no_new_id=True)
+    volume_path = ROOT / "sources/imslp-02207-bga.pdf"
+    settings_path = INPUTS / "settings.json"
+    if volume_path.is_file():
+        with pymupdf.open(volume_path) as volume, pymupdf.open() as pdf:
+            pdf.insert_pdf(volume, from_page=2, to_page=3)
+            pdf.save(excerpt, no_new_id=True)
+        volume_sha256 = digest(volume_path)
+    else:
+        settings = json.loads(settings_path.read_text())
+        if digest(excerpt) != settings["excerpt_sha256"]:
+            raise ValueError(f"Unerwartete Prüfsumme für {excerpt}")
+        volume_sha256 = settings["volume_sha256"]
+    with pymupdf.open(excerpt) as pdf:
         pages = []
         for i, page in enumerate(pdf, 1):
             image = PAGES / f"page-{i:04d}.png"
@@ -102,9 +112,35 @@ def prepare_pages():
         "mei": "bwv847-fugue.mei", "layout": LAYOUT.splitlines(),
         "volume_pdf_pages": [3, 4], "printed_pages": [8, 9], "render_scale": .95,
         "kern_sha256": digest(INPUTS / "wtc1f02.krn"),
-        "volume_sha256": digest(ROOT / "sources/imslp-02207-bga.pdf"),
+        "volume_sha256": volume_sha256, "excerpt_sha256": digest(excerpt),
     })
     return manifest
+
+
+def add_editorial_notes(work):
+    """Anchor the documented print/encoding differences in the viewer."""
+    ns = f"{{{NS}}}"
+    xml_id = "{http://www.w3.org/XML/1998/namespace}id"
+    document = etree.parse(str(work))
+    measures = {measure.get("n"): measure for measure in document.iter(ns + "measure")}
+    notes = [
+        ("takt-und-tempo", "Taktzeichen und Tempo", ("1",),
+         "Der Druck zeigt das C-Taktzeichen und am Anfang keine Tempoangabe. "
+         "Der digitale Satz zeigt 4/4 und enthält die MIDI-Tempoangabe 72 aus dem Kern-Datensatz."),
+        ("stimmverteilung", "Stimmverteilung im Druck", ("13", "14"),
+         "Der Druck notiert hier beide Unterstimmen im Basssystem. Die digitale Fassung "
+         "verteilt die drei Stimmen auf drei Systeme. Vergleiche die Achtel der beiden Unterstimmen."),
+    ]
+    for note_id, label, labels, text in notes:
+        bars = [measures[number] for number in labels]
+        annotation = etree.SubElement(
+            bars[0], ns + "annot", label=label,
+            plist=" ".join("#" + bar.get(xml_id) for bar in bars),
+        )
+        annotation.set(xml_id, note_id)
+        etree.SubElement(annotation, ns + "p").text = text
+    document.write(str(work), encoding="UTF-8", xml_declaration=True)
+
 
 
 def link(source, manifest):
@@ -121,6 +157,7 @@ def link(source, manifest):
     measures = ET.parse(work).findall(f".//{{{NS}}}measure")
     assert [int(measure.attrib["n"]) for measure in measures] == list(range(1, 32))
     assert len({measure.attrib["facs"] for measure in measures}) == 31
+    add_editorial_notes(work)
     print(report, breaks)
 
 

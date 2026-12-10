@@ -1,13 +1,9 @@
 /.deps/
 /.core/
 __pycache__/
-/inputs/
-/sources/
-/edition/mei/
-/edition/pages/
+/sources/imslp-02207-bga.pdf
 /edition/overlays/
-/edition/alignment.json
 /edition/validation*/
 /_site/
-.ipynb_checkpoints/
 /site-local/
+.ipynb_checkpoints/

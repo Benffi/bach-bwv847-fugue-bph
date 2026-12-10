@@ -1,0 +1,19 @@
+{
+  "mei": "bwv847-fugue.mei",
+  "layout": [
+    "1 | 8 | 1-3, 4-6, 7-9, 10-12, 13-15",
+    "2 | 9 | 16-18, 19-21, 22-24, 25-27, 28-31"
+  ],
+  "volume_pdf_pages": [
+    3,
+    4
+  ],
+  "printed_pages": [
+    8,
+    9
+  ],
+  "render_scale": 0.95,
+  "kern_sha256": "72b0019b4789bb29a2378819caaa1063baeaf4777a42f3014eb413a75d571cc5",
+  "volume_sha256": "ed14693b802f7d245a9fa5b560b0650830896a36f49c69b51b9328a81e0124b3",
+  "excerpt_sha256": "630ccbcc4ce5819cd66951464bbf56c2696b240cd9fa0cafb04a40c5dc99f295"
+}

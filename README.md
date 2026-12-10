@@ -14,8 +14,8 @@ Lokale Wiederholung der CAMAT Lecture 3 für die dreistimmige zweite Fuge aus de
 | Grieg-Notebook | Verarbeitung für Bach |
 | --- | --- |
 | Linking | Verovio importiert die Kern-Datei. PyMuPDF rendert den Fugen-Ausschnitt. CAMAT prüft die Systemfolge, ordnet gemessene Boxen den Takten zu, zeichnet Kontrollbilder und schreibt Zonen, Taktlinks sowie Seiten- und Systembrüche. |
-| Editing | Der MEI-Header behält den Herkunfts- und Rechtevermerk der Konvertierung und enthält anklickbare Quellenangaben. CAMAT normalisiert Verovios Ausgabe auf MEI 5.1. Die Druckzeichen bleiben Gegenstand der Kollation. |
-| Repository | Separates lokales Git-Repository. Die Arbeitsdaten und Website-Ausgabe sind von Git ausgenommen. |
+| Editing | Der MEI-Header behält den Herkunfts- und Rechtevermerk der Konvertierung und enthält anklickbare Quellenangaben. CAMAT normalisiert Verovios Ausgabe auf MEI 5.1. Die Ergebnisse der Kollation sind im Prüfprotokoll und als Taktkommentare in der MEI erfasst. |
+| Repository | Privates Repository unter `Benffi/bach-bwv847-fugue-bph`. Der Viewer wird aus der verlinkten MEI und den Faksimileseiten gebaut. |
 | Live Page | CAMAT baut den Viewer in `_site` mit Faksimile, digitalem Notentext und direkten Takt-URLs. |
 
 Die vier Bach-Notebooks führen durch diese Blöcke. Der lokale Build lässt sich mit `python build.py` reproduzieren (Abhängigkeiten in `requirements.txt`). Er erzeugt die Arbeitsdateien neu. `inputs/settings.json` enthält Prüfsummen und die Seitentabelle. Die Boxen wurden an den gerenderten Taktstrichen und den sichtbaren Notationsgrenzen gemessen. `edition/overlays` zeigt alle Zuordnungen.
@@ -25,5 +25,10 @@ Die vier Bach-Notebooks führen durch diese Blöcke. Der lokale Build lässt sic
 - Der Druck trägt den Kopftitel *Fuga II. a 3*. Die Systemfolge umfasst Takte 1–15 auf S. 8 und 16–31 auf S. 9. Der referenzierte Druck und der Scan nennen dieselbe Ausgabe. CAMAT ordnet 31 Takten 31 Zonen auf zwei Seiten zu. Die Kontrollbilder zeigen die Positionen über dem Originalscan.
 - CAMAT meldete für Eingabe und verlinkte Fassung keine Befunde. Relax NG, Schematron, XML-Verweise, Ressourcen, Eingabe-Hashes und Verovio-Rendering bestanden. Der vollständige Lauf liegt unter `edition/validation/run.json`. Die optionalen CAMAT-Parser- und Netzwerk-Bildprüfungen waren in diesem Lauf deaktiviert.
 - HTTP lieferte die Viewer-Dateien, MEI, Seitenbilder und Verovio-CDN mit Status 200. Chrome öffnete Takt 16 über den Direktlink, zeigte Druckseite 9 mit 16 Zonen und markierte die zugehörige Zone. Ein Klick auf die zweite Zone wählte Takt 17.
-- Offen bleiben die vollständige Kollation von Tonhöhen, Dauern, Akzidentien und Druckzeichen sowie das unabhängige Peer-Review beider Seiten. Der CAMAT-Status für beide Seiten ist entsprechend *unreviewed*.
-- GitHub-Veröffentlichung und Pages-Deployment stehen aus. Dafür ist die Weitergabe der konvertierten MEI zu klären und ein autorisierter GitHub-Zugang zur Repository-Erstellung und Pages-Konfiguration erforderlich.
+- Die [Kollation aller zehn Systeme](edition/reviews/kollation.md) ergab im visuellen Vergleich keine sicher identifizierte Abweichung im klingenden Notentext. Die Hinweise zu Taktzeichen, MIDI-Tempo und Stimmverteilung erscheinen im Viewer. Das unabhängige Peer-Review beider Seiten bleibt offen.
+
+## GitHub Pages
+
+Die Website ist lokal unter `http://127.0.0.1:8473/` verfügbar, solange der lokale Server läuft. Der GitHub-Actions-Workflow **Live Page** ist für einen manuellen Start eingerichtet.
+
+Für eine zugriffsbeschränkte Veröffentlichung muss das Repository zu einer GitHub-Enterprise-Cloud-Organisation mit privaten Pages gehören. Dort in **Settings → Pages** die Quelle **GitHub Actions** und die Sichtbarkeit **Private** einstellen. Danach in **Actions → Live Page → Run workflow** den Build und das Deployment starten. Die URL steht im Deployment. Wenn keine private Pages-Sichtbarkeit angeboten wird, bleibt die lokale Vorschau verfügbar. [GitHub-Dokumentation](https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/about-privately-published-github-pages-sites)
