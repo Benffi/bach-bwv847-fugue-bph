@@ -1,0 +1,7 @@
+{
+  "title": "Bach, Fuge c-Moll, BWV 847.2",
+  "subtitle": "CAMAT Lecture 3 · lokale Arbeitsausgabe",
+  "storage_prefix": "bach-bwv847-fugue-bph",
+  "works": [{"id": "bwv847-fugue", "title": "Fuge c-Moll", "mei": "mei/work.mei"}],
+  "facsimile": {"type": "pdf", "pages": "pages/pages.json", "pdf": false, "images": {"copy": true}}
+}

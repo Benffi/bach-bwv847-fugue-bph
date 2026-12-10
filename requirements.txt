@@ -1,0 +1,4 @@
+camat[validation,notebooks]==0.2.8
+pypdf==6.10.0
+verovio==6.3.0
+pymupdf==1.28.2

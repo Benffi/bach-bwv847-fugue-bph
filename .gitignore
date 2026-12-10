@@ -1,0 +1,13 @@
+/.deps/
+/.core/
+__pycache__/
+/inputs/
+/sources/
+/edition/mei/
+/edition/pages/
+/edition/overlays/
+/edition/alignment.json
+/edition/validation*/
+/_site/
+.ipynb_checkpoints/
+/site-local/
