@@ -24,5 +24,6 @@ Die vier Bach-Notebooks führen durch diese Blöcke. Der lokale Build lässt sic
 
 - Der Druck trägt den Kopftitel *Fuga II. a 3*. Die Systemfolge umfasst Takte 1–15 auf S. 8 und 16–31 auf S. 9. Der referenzierte Druck und der Scan nennen dieselbe Ausgabe. CAMAT ordnet 31 Takten 31 Zonen auf zwei Seiten zu. Die Kontrollbilder zeigen die Positionen über dem Originalscan.
 - CAMAT meldete für Eingabe und verlinkte Fassung keine Befunde. Relax NG, Schematron, XML-Verweise, Ressourcen, Eingabe-Hashes und Verovio-Rendering bestanden. Der vollständige Lauf liegt unter `edition/validation/run.json`. Die optionalen CAMAT-Parser- und Netzwerk-Bildprüfungen waren in diesem Lauf deaktiviert.
+- HTTP lieferte die Viewer-Dateien, MEI, Seitenbilder und Verovio-CDN mit Status 200. Chrome öffnete Takt 16 über den Direktlink, zeigte Druckseite 9 mit 16 Zonen und markierte die zugehörige Zone. Ein Klick auf die zweite Zone wählte Takt 17.
 - Offen bleiben die vollständige Kollation von Tonhöhen, Dauern, Akzidentien und Druckzeichen sowie das unabhängige Peer-Review beider Seiten. Der CAMAT-Status für beide Seiten ist entsprechend *unreviewed*.
 - GitHub-Veröffentlichung und Pages-Deployment stehen aus. Dafür ist die Weitergabe der konvertierten MEI zu klären und ein autorisierter GitHub-Zugang zur Repository-Erstellung und Pages-Konfiguration erforderlich.
