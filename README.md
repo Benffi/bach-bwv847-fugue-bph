@@ -23,8 +23,8 @@ Die vier Bach-Notebooks führen durch diese Blöcke. Der lokale Build lässt sic
 ## Prüfstand
 
 - Der Druck trägt den Kopftitel *Fuga II. a 3*. Die Systemfolge umfasst Takte 1–15 auf S. 8 und 16–31 auf S. 9. Der referenzierte Druck und der Scan nennen dieselbe Ausgabe. CAMAT ordnet 31 Takten 31 Zonen auf zwei Seiten zu. Die Kontrollbilder zeigen die Positionen über dem Originalscan.
-- CAMAT meldete für Eingabe und verlinkte Fassung keine Befunde. Relax NG, Schematron, XML-Verweise, Ressourcen, Eingabe-Hashes und Verovio-Rendering bestanden. Der vollständige Lauf liegt unter `edition/validation/run.json`. Die optionalen CAMAT-Parser- und Netzwerk-Bildprüfungen waren in diesem Lauf deaktiviert.
-- HTTP lieferte die Viewer-Dateien, MEI, Seitenbilder und Verovio-CDN mit Status 200. Chrome öffnete Takt 16 über den Direktlink, zeigte Druckseite 9 mit 16 Zonen und markierte die zugehörige Zone. Ein Klick auf die zweite Zone wählte Takt 17.
+- CAMAT meldete für Eingabe und verlinkte Fassung keine Befunde. Relax NG, Schematron, XML-Verweise, Ressourcen, Eingabe-Hashes, Verovio-Rendering und der CAMAT-Parser bestanden. Der vollständige Lauf liegt lokal unter `edition/validation-final/run.json`. Die optionale Netzwerk-Bildprüfung war deaktiviert, da der Viewer lokale Bilddateien verwendet.
+- Ein Build aus dem Git-Bestand war erfolgreich. Chrome öffnete Takt 16 über den Direktlink, zeigte Druckseite 9 und wählte nach einem Klick auf die zweite Zone Takt 17. Ein Klick auf den Kommentar zur Stimmverteilung sprang auf Druckseite 8 und markierte Takt 13.
 - Die [Kollation aller zehn Systeme](edition/reviews/kollation.md) ergab im visuellen Vergleich keine sicher identifizierte Abweichung im klingenden Notentext. Die Hinweise zu Taktzeichen, MIDI-Tempo und Stimmverteilung erscheinen im Viewer. Das unabhängige Peer-Review beider Seiten bleibt offen.
 
 ## GitHub Pages
